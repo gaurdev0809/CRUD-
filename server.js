@@ -11,7 +11,6 @@ let students = [{
     course: "B.Tech"
 }];
 
-// CREATE STUDENT
 app.post("/students", (req, res) => {
     const newStudent = {
         id: students.length + 1,
@@ -24,12 +23,10 @@ app.post("/students", (req, res) => {
     res.status(201).json(newStudent);
 });
 
-// GET ALL STUDENTS
 app.get("/students", (req, res) => {
     res.json(students);
 });
 
-// GET STUDENT BY ID
 app.get("/students/:id", (req, res) => {
     const student = students.find(s => s.id == req.params.id);
 
@@ -42,7 +39,6 @@ app.get("/students/:id", (req, res) => {
     res.json(student);
 });
 
-// UPDATE STUDENT
 app.put("/students/:id", (req, res) => {
     const student = students.find(
         s => s.id == req.params.id
@@ -61,7 +57,6 @@ app.put("/students/:id", (req, res) => {
     res.json(student);
 });
 
-// DELETE STUDENT
 app.delete("/students/:id", (req, res) => {
     const id = Number(req.params.id);
 
